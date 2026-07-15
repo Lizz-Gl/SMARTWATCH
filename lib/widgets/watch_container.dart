@@ -7,25 +7,31 @@ class WatchContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 350,
-      height: 600,
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.92),
-
-        borderRadius: BorderRadius.circular(32),
-
-        border: Border.all(color: const Color(0xFFF0E9FF), width: 1),
-
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 30,
-            offset: const Offset(0, 10),
+    return Center(
+      child: Container(
+        width: 450,
+        height: 450,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: const Color(0xFFFFF8FC),
+          border: Border.all(color: const Color(0xFFE9D5FF), width: 6),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black26,
+              blurRadius: 25,
+              offset: Offset(0, 8),
+            ),
+          ],
+        ),
+        child: ClipOval(
+          child: Material(
+            color: const Color(0xFFFFF8FC),
+            child: SafeArea(
+              child: Padding(padding: const EdgeInsets.all(18), child: child),
+            ),
           ),
-        ],
+        ),
       ),
-      child: ClipRRect(borderRadius: BorderRadius.circular(32), child: child),
     );
   }
 }
